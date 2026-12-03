@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Downloader</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+.container {
+  max-width: 600px;
+  margin: 100px auto;
+  background: #1e293b;
+  padding: 35px 20px;
+  border-radius: 18px;
+}
+
+h1 {
+  color: #38bdf8;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+button {
+  background: #0284c7;
+  color: white;
+  padding: 14px 25px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+p {
+  color: #cbd5e1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Video Downloader</h1>
+
+<p>Download your own or authorized video files.</p>
+
+<input
+id="url"
+type="url"
+placeholder="Paste your direct video file URL">
+
+<button onclick="downloadFile()">
+Download
+</button>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+function downloadFile() {
+
+const url = document.getElementById("url").value;
+
+try {
+
+const link = new URL(url);
+
+if (link.protocol !== "https:") {
+throw new Error();
+}
+
+window.open(link.href, "_blank", "noopener");
+
+} catch(e) {
+
+document.getElementById("message").textContent =
+"Please enter a valid HTTPS video URL.";
+
+}
+
+}
+</script>
+
+</body>
+</html>
